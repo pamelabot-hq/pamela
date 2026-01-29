@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pamela Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%); min-height: 100vh; color: #fff; padding: 20px; padding-bottom: 100px; }
+        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .header-emoji { font-size: 32px; }
+        .header h1 { font-size: 24px; font-weight: 600; }
+        .header p { font-size: 13px; color: #888; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.08); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .card-title { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .status-badge { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 500; background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #8b5cf6, #d946ef); border-radius: 10px; }
+        .progress-text { font-size: 12px; color: #888; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+        .stat-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
+        .stat-number { font-size: 28px; font-weight: 700; background: linear-gradient(90deg, #8b5cf6, #d946ef); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { font-size: 11px; color: #888; margin-top: 4px; }
+        .section-title { font-size: 13px; font-weight: 600; color: #666; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .account-list { display: flex; flex-direction: column; gap: 12px; }
+        .account-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 12px; }
+        .account-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .account-icon.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .account-icon.tiktok, .account-icon.twitter { background: #000; border: 1px solid #333; }
+        .account-info { flex: 1; }
+        .account-name { font-weight: 600; font-size: 14px; }
+        .account-handle { font-size: 12px; color: #888; }
+        .account-status { font-size: 18px; }
+        .activity-list { display: flex; flex-direction: column; gap: 12px; }
+        .activity-item { display: flex; gap: 12px; align-items: flex-start; }
+        .activity-dot { width: 8px; height: 8px; background: #8b5cf6; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+        .activity-content { flex: 1; }
+        .activity-text { font-size: 14px; line-height: 1.4; }
+        .activity-time { font-size: 11px; color: #666; margin-top: 2px; }
+        .update-time { text-align: center; font-size: 11px; color: #444; margin-top: 24px; }
+        .hidden { display: none; }
+        .project-card { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header"><div class="header-emoji">💫</div><div><h1>Pamela Dashboard</h1><p>Your AI assistant's work tracker</p></div></div>
+    <div class="stats-grid"><div class="stat-card"><div class="stat-number">1</div><div class="stat-label">Projects</div></div><div class="stat-card"><div class="stat-number">1</div><div class="stat-label">Accounts</div></div><div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Tasks Done</div></div></div>
+    <div class="section-title">Active Projects</div>
+    <div class="card project-card" onclick="toggleProject('courtside')"><div class="card-header"><div class="card-title">🏀 CourtSide Cash HQ</div><span class="status-badge">In Progress</span></div><div class="progress-bar"><div class="progress-fill" style="width: 25%"></div></div><div class="progress-text">1 of 4 platforms set up</div></div>
+    <div id="courtside-details" class="hidden"><div class="card"><div class="card-title" style="margin-bottom: 16px">📱 Accounts</div><div class="account-list"><div class="account-item"><div class="account-icon instagram">📷</div><div class="account-info"><div class="account-name">Instagram</div><div class="account-handle">@courtsidecashhq</div></div><div class="account-status">✅</div></div><div class="account-item"><div class="account-icon tiktok">🎵</div><div class="account-info"><div class="account-name">TikTok</div><div class="account-handle">Pending</div></div><div class="account-status">⏳</div></div><div class="account-item"><div class="account-icon twitter">𝕏</div><div class="account-info"><div class="account-name">Twitter/X</div><div class="account-handle">Pending</div></div><div class="account-status">⏳</div></div></div></div></div>
+    <div class="section-title" style="margin-top: 24px">Recent Activity</div>
+    <div class="card"><div class="activity-list"><div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">Created Instagram @courtsidecashhq</div><div class="activity-time">Today, 8:08 PM</div></div></div><div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">Set up GitHub account</div><div class="activity-time">Today, 8:26 PM</div></div></div><div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">Deployed dashboard</div><div class="activity-time">Today, 8:27 PM</div></div></div></div></div>
+    <div class="update-time">Last updated: Jan 28, 2026</div>
+    <script>function toggleProject(id){document.getElementById(id+'-details').classList.toggle('hidden');}</script>
+</body>
+</html>
